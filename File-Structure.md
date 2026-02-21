@@ -1,5 +1,3 @@
-# Project Structure
-
 ## `app.py`
 The main app file, loaded by the WSGI web server. Contains the front-end handlers.
 
@@ -20,3 +18,6 @@ Contains static files, like images, CSS, and JS.
 
 ## `/secrets`
 Contains server-side authentication, like API keys. Read `/secrets/README.md` for more info.
+
+## `/cache`
+Stores plaintext files created by the server for caching purposes.
