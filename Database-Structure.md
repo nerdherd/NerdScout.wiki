@@ -6,6 +6,19 @@ Stores all user accounts.
 - `passwordHash`: The account's hashed password
 - `approved`: If the account is approved and can log in
 - `admin`: If the account is an admin and can access admin-only pages
+- `points`: The NerdPredict points held by the account
+- `pickems`: The user's NerdPredict pickems
+    - `m[number]` and `finals`: Stores three fields: `red` and `blue`, ints representing which alliances the user predicted would b in the match, and `winner`, the alliance the user predicted would win, either `red` or `blue`.
+    - `winner`: The predicted winning alliance number.
+    - `points`: How many points the user spent on the prediction
+    - `paid`: If the prediction was paid out
+- `predictions`: The user's NerdPredict predictions on matches.
+    - This field is an object of objects, with each object's key being a match key.
+        - `forRed`: If the prediction is for the red alliance winning
+        - `points`: The points spent on the prediction
+        - `matchComplete`: If the match has been scored by FMS and paid out
+        - `correct`: If the prediction was correct
+        - `timestamp`: A date object for when the prediction was created
 - `dbAdmin` (optional): If the account can access dbAdmin functions, like NerdPredict payouts.
 
 ## `matches`
