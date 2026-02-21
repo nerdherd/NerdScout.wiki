@@ -10,6 +10,22 @@ Stores all user accounts.
 
 ## `matches`
 Stores each match.
+- `matchNumber`: The match's number within its CompLevel
+- `setNumber`: The match's set number, usually 1, but is used for playoffs, not including finals.
+- `compLevel`: The match's competition level. Values come from an Enum in `constants.py`
+- `matchKey`: The match's identifier with The Blue Alliance
+- `displayName`: A formatted name for frontend display
+- `predictionData`: Raw prediction data from Statbotics, game specific.
+- `prizePool`: Stores three ints, `overall`, `red`, and `blue`, showing how many points have been spent on each alliance in NerdPredict.
+- `teams`: The match's teams by station, in format [color][number]. For example, red1 or blue3.
+- `results`: The match's scouting data and official results.
+    - `scored`: If the match has been scored by FMS
+    - `actualTime`: If scored, the time the match started, reported by FMS in seconds since the UNIX epoch
+    - `postResultTime`: The time the match's score was posted by FMS, in seconds since the UNIX epoch.
+    - `winningAlliance`: The alliance that won, according to FMS. Either "red" or "blue"
+    - `scoreBreakdown`: Two objects, `red` and `blue`, with game specific scoring data from FMS.
+    - Stations: Each station is listed with match results in an array, with index 0 being oldest.
+        - This is game specific; check `games.py` for more info.
 
 ## `teams`
 Stores each team.
