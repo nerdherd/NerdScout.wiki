@@ -42,3 +42,19 @@ Stores each match.
 
 ## `teams`
 Stores each team.
+- `number`: The team's number
+- `longName`: The team's full name, usually with sponsors
+- `shortName`: The team's nickname, usually what they are best known as.
+- `comment`: Unused, used to be used for comments before pit scouting was implemented
+- `images`: Array of objects, each object representing one image
+    - `location`: The location of the image, within `/static`
+    - `scout`: The user who submitted the image
+
+## `requests`
+Stores "requests", currently only password changes.
+- `type`: The type of request, should be `"passwordChange"`
+- `data`: The request's data
+    - `passwordChange` data
+        - `username`: The username of the user who requested the password change
+        - `passwordHash`: The requested password hash
+        - `timestamp`: The time the request was made
