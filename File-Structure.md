@@ -10,6 +10,9 @@ Contains all functions that contact the database.
 ## `auth.py`
 Contains functions relating to accounts.
 
+## `games.py`
+Contains the `Game` superclass and classes for each year's game.
+
 ## `/templates`
 Contains all Jinja HTML templates.
 
