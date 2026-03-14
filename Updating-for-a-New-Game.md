@@ -9,8 +9,9 @@ Once implemented, change `game` in `app.py` to the new `Game` class. Then, look 
 - `keyDisplayNames`: A `dict` listing the names statistics should be displayed by. The key is the name used in the database and the value is the display name. For example, `"score": "Score Impact"`.
 - `matches`: The MongoDB `matches` collection, should be passed in.
 - `teams`: The MongoDB `teams` collection, should be passed in.
-- `teamRankOptions`: A `dict` listing all of the options a team can be ranked by. The key is the display name and the value is the name used in the database plus `,0`. For example, `"Score Impact": "score,0"`
-- matchTableDisplayNames: A `dict` listing all of the fields shown in the match table. The key is the name used in the database and the value is the display name. For example, `"score": "Score Impact"`.
+- `teamRankOptions`: A `dict` listing all of the options a team can be ranked by. These should be all of the datapoints which can be averaged or otherwise numerically analyzed. The key is the display name and the value is the name used in the database plus `,0`. For example, `"Score Impact": "score,0"`
+- `teamTableDisplayNames`: A `dict` listing all of the fields shown in the team table. These should be all of the datapoints which can be averaged or otherwise numerically analyzed. The key is the name used in the database and the value is the display name. For example, `"score": "Score Impact"`.
+- `matchTableDisplayNames`: A `dict` listing all of the fields shown in the match table. These should be all of the datapoints which can be averaged or otherwise numerically analyzed. The key is the name used in the database and the value is the display name. For example, `"score": "Score Impact"`.
 - `cannedComments`: A list of the game's canned comments as strings. 
 - `pitScoutAutoCapabilities` and `pitScoutTeleCapabilities`: A `tuple` of `tuple`s with all of the auto and tele-op capabilities listed in pit scouting. `pitScoutClimbCapabilities` was also used in 2026, but is not included in the `Game` superclass. Formatted such that each inner `tuple` has a display name first then the id used for the checkbox. For example, `("Move over bump", "auto-bump")`
 
