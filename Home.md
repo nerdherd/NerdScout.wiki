@@ -87,6 +87,44 @@ Here are a few examples:
 <p>{{ foo }}</p> {# becomes bar #}
 ```
 
+#### Extending and Including
+
+Jinja templates can also extend or include others. Most pages in NerdScout include the following line:
+```jinja
+{% extends 'base.html' %}
+```
+This means that the page is based on `base.html`, making certain modifications to the different blocks within it.
+
+Say that inside of `base.html` we include this line:
+```jinja
+{% block foo %}<p>Hello World! :)</p>{% endblock %}
+```
+then in our file `world.html` that extends `base.html` we include the line
+```jinja
+{% block foo %}<p>Goodbye World! >:(</p>{% endblock %}
+```
+The original `foo` block in `base.html` is replaced with the new `foo` block. So, the output would be 
+```html
+<p>Goodbye World! >:(</p> 
+```
+If we didn't define a `foo` block in `world.html`, the output would be 
+```html
+<p>Hello World! :)<p>
+```
+This allows us to reuse certain files and code across pages. Now, let's say we have a single component we want to use in multiple pages. This would be best done with an `include` statement. Many pages in NerdScout have the line
+```jinja
+{% include 'backButton.html' %}
+```
+Here, the code from `backButton.html` is inserted into the file. Importantly, this can include Jinja statements also, and can interact with variables from the inserting page. For example, in `team.html`, the inclusion line is after a variable declaration, like so:
+```jinja
+{% set previousPage = url_for("teamPage") %}
+{% include 'backButton.html' %}
+```
+Inside of `backButton.html`, the varaible previousPage is used to define where the back button leads to. By doing this, we can add minor changes to the included template.
+
+Using both `extends` and `include`, we can reuse code on several pages, even if we need minor changes between instances.
+ 
+
 ## The Structure of NerdScout
 
 Like most webapps, NerdScout can be split into two major parts: the frontend and the backend.
