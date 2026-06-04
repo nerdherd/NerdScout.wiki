@@ -52,13 +52,13 @@ Every webpage of NerdScout is defined by a [Jinja 2](https://jinja.palletsprojec
 Jinja templates are mostly regular HTML, but with some parts that can dynamically change depending on what is passed into `render_template`. For example, when we pass in `username=username`, the template now has a variable called `username` which it can use. 
 
 Jinja can insert variables or other information using the format:
-```
+```jinja
 {{ statement }}
 ``` 
 This statement could be as simple as a single variable, or it could be an if statement, or it could include formatting.
 
 Jinja also has support for if statements, loops, and variables defined within the template. This is done with the format:
-```
+```jinja
 {% statement %}
 ```
 Here are a few examples:
@@ -87,5 +87,42 @@ Here are a few examples:
 <p>{{ foo }}</p> {# becomes bar #}
 ```
 
+## The Structure of NerdScout
 
-    
+Like most webapps, NerdScout can be split into two major parts: the frontend and the backend.
+
+### The Frontend
+
+This half of NerdScout defines how the user interacts with the webapp and what they see in their browser. There are two major parts of the frontend:
+- The `/templates` directory
+    - Contains all of the Jinja HTML templates for NerdScout. This is split among several subdirectories.
+- The `/static` directory
+    - Contains all of the static assets for the frontend, such as images, CSS stylesheets, fonts, and Javascript.
+
+### The Backend
+
+This half of NerdScout defines how the server processes user input, along with interacting with the database server. It comprises of five Python files and two directories:
+- `app.py`
+    - The main file, which actually runs Flask, starts up the app, and contains the frontend handlers.
+- `constants.py`
+    - Keeps all of the constants and functions applicable to multiple backend files.
+- `database.py`
+    - Holds all of the database interactions, including sending and retreieving data from the database.
+- `auth.py`
+    - Has functions relating to accounts, including signing in and creating accounts.
+- `games.py`
+    - Contains the `Game` class, which defines most (preferrably all) season specific backend behavior. More about the `Game` class can be found at [Updating for a New Game](/Updating-for-a-New-Game.md).
+- The `/cache` directory
+    - Holds text files created by NerdScout containing semi-persistant data, like event alliances and team statistics.
+- The `/secrets` directory
+    - Holds text files with connection information, api keys, and the server's secret key.
+
+Also on the backend is the MongoDB database server, seperate from NerdScout. NerdScout interacts with MongoDB to store matches, users, and teams, and more information can be found at [Database Structure](/Database-Structure.md).
+
+Certain directories, both in the frontend and the backend, are changed by NerdScout or are instance specific, and contain a README with more information.
+
+## Running NerdScout
+
+Setup information can be found at the project README, found at `/README.md`.
+
+Information about running NerdScout for production can be found at [Running and Maintaining](/Running-and-Maintaining.md).

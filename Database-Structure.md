@@ -34,8 +34,8 @@ Stores each match.
 - `results`: The match's scouting data and official results.
     - `scored`: If the match has been scored by FMS
     - `actualTime`: If scored, the time the match started, reported by FMS in seconds since the UNIX epoch
-    - `postResultTime`: The time the match's score was posted by FMS, in seconds since the UNIX epoch.
-    - `winningAlliance`: The alliance that won, according to FMS. Either "red" or "blue"
+    - `postResultTime`: The time the match's score was posted by FMS, in seconds since the UNIX epoch
+    - `winningAlliance`: The alliance that won, according to FMS. Either "red" or "blue", or blank in the case of a tie
     - `scoreBreakdown`: Two objects, `red` and `blue`, with game specific scoring data from FMS.
     - Stations: Each station is listed with match results in an array, with index 0 being oldest.
         - This is game specific; check `games.py` for more info.
@@ -44,8 +44,8 @@ Stores each match.
 Stores each team.
 - `number`: The team's number
 - `longName`: The team's full name, usually with sponsors
-- `shortName`: The team's nickname, usually what they are best known as.
-- `comment`: Unused, used to be used for comments before pit scouting was implemented
+- `shortName`: The team's nickname, usually what they are best known as
+- `comment`: Unused, previously used for comments before pit scouting was implemented
 - `images`: Array of objects, each object representing one image
     - `location`: The location of the image, within `/static`
     - `scout`: The user who submitted the image
