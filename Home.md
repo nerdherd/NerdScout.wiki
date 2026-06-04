@@ -149,13 +149,13 @@ This half of NerdScout defines how the server processes user input, along with i
 - `auth.py`
     - Has functions relating to accounts, including signing in and creating accounts.
 - `games.py`
-    - Contains the `Game` class, which defines most (preferrably all) season specific backend behavior. More about the `Game` class can be found at [Updating for a New Game](/Updating-for-a-New-Game.md).
+    - Contains the `Game` class, which defines most (preferrably all) season specific backend behavior. More about the `Game` class can be found at [Updating for a New Game](./wiki/Updating-for-a-New-Game).
 - The `/cache` directory
     - Holds text files created by NerdScout containing semi-persistant data, like event alliances and team statistics.
 - The `/secrets` directory
     - Holds text files with connection information, api keys, and the server's secret key.
 
-Also on the backend is the MongoDB database server, seperate from NerdScout. NerdScout interacts with MongoDB to store matches, users, and teams, and more information can be found at [Database Structure](/Database-Structure.md).
+Also on the backend is the MongoDB database server, seperate from NerdScout. NerdScout interacts with MongoDB to store matches, users, and teams, and more information can be found at [Database Structure](./wiki/Database-Structure).
 
 Certain directories, both in the frontend and the backend, are changed by NerdScout or are instance specific, and contain a README with more information.
 
@@ -163,4 +163,4 @@ Certain directories, both in the frontend and the backend, are changed by NerdSc
 
 Setup information can be found at the project README, found at `/README.md`.
 
-Information about running NerdScout for production can be found at [Running and Maintaining](/Running-and-Maintaining.md).
+Information about running NerdScout for production can be found at [Running and Maintaining](./wiki/Running-and-Maintaining).
