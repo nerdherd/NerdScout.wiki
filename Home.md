@@ -120,7 +120,7 @@ Here, the code from `backButton.html` is inserted into the file. Importantly, th
 {% set previousPage = url_for("teamPage") %}
 {% include 'backButton.html' %}
 ```
-Inside of `backButton.html`, the varaible previousPage is used to define where the back button leads to. By doing this, we can add minor changes to the included template.
+Inside of `backButton.html`, the variable previousPage is used to define where the back button leads to. By doing this, we can add minor changes to the included template.
 
 Using both `extends` and `include`, we can reuse code on several pages, even if we need minor changes between instances.
  
