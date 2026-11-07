@@ -1,5 +1,7 @@
 Each year, *FIRST* releases a new game for the *FIRST* Robotics Competition. This means that, for every season, NerdScout must be updated to accommodate the new rules and gameplay.
 
+This page explains what each piece of a game update is. For the order to do things in, see the [New Season Checklist](./New-Season-Checklist).
+
 ## Creating a `Game` class
 Inside of `games.py` is the `Game` superclass, which describes the season-specific functions and variables the rest of the app depends on. This includes the scoring functions along with all of the fields collected by scouts. For a new game, make a class that extends `Game` and implement everything in it. Each function's inputs and outputs are listed in its docstring.
 
