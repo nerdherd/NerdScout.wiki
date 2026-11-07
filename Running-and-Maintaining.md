@@ -6,7 +6,7 @@ Personally, I use [PythonAnywhere](https://www.pythonanywhere.com) for hosting N
 
 ## MongoDB Server Hosting
 
-Due to MongoDB's Server Side Public License, your only managed hosting option for MongoDB is from MongoDB Inc. through their MongoDB Atlas service. MongoDB Atlas offers a free tier, which as of June 2026 I use for NerdScout. For higher performance, I would probably get MongoDB Atlas Flex, which starts at $0.011 per hour or about $8 per month it you stay under 100 operations per second (which I doubt NerdScout would reach). You could also run MongoDB community edition on a local machine or on a cloud provider.
+Due to MongoDB's Server Side Public License, your only managed hosting option for MongoDB is from MongoDB Inc. through their MongoDB Atlas service. MongoDB Atlas offers a free tier, which as of June 2026 I use for NerdScout. For higher performance, I would probably get MongoDB Atlas Flex, which starts at $0.011 per hour or about $8 per month if you stay under 100 operations per second (which I doubt NerdScout would reach). You could also run MongoDB community edition on a local machine or on a cloud provider.
 
 ## Managing Users
 

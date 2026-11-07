@@ -8,7 +8,7 @@ Stores all user accounts.
 - `admin`: If the account is an admin and can access admin-only pages
 - `points`: The NerdPredict points held by the account
 - `pickems`: The user's NerdPredict pickems
-    - `m[number]` and `finals`: Stores three fields: `red` and `blue`, ints representing which alliances the user predicted would b in the match, and `winner`, the alliance the user predicted would win, either `red` or `blue`.
+    - `m[number]` and `finals`: Stores three fields: `red` and `blue`, ints representing which alliances the user predicted would be in the match, and `winner`, the alliance the user predicted would win, either `red` or `blue`.
     - `winner`: The predicted winning alliance number.
     - `points`: How many points the user spent on the prediction
     - `paid`: If the prediction was paid out

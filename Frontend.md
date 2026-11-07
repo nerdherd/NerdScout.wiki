@@ -37,7 +37,7 @@ fetch(window.location.href, {
     }
 }).then(response =>{
     if (response.ok){
-        alert("Succesfully submitted");
+        alert("Successfully submitted");
         redirect_to_match();
     } else{
         alert("There was an error submitting.");

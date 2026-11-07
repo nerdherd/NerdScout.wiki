@@ -7,7 +7,7 @@ Welcome to NerdScout, the *FIRST* Robotics Competition scouting app of FRC Team 
 
 For Python, follow [PEP 8](https://peps.python.org/pep-0008/) except for the following modifications:
 
-- Do not break lines for the sake of length. Break lines for seperate statements or for clarity.
+- Do not break lines for the sake of length. Break lines for separate statements or for clarity.
 - Use double quotes when possible.
 - Add whitespace between all operators.
 - Docstrings follow the following format:
@@ -33,7 +33,7 @@ TODO: Add frontend style guide
 
 ## An Introduction to Flask
 
-NerdScout uses [Flask](https://flask.palletsprojects.com/), a Python web framework by Pallets. At its core, Flask allows us to define functions which are run when certain HTTP requests are recieved by the server. Take this example:
+NerdScout uses [Flask](https://flask.palletsprojects.com/), a Python web framework by Pallets. At its core, Flask allows us to define functions which are run when certain HTTP requests are received by the server. Take this example:
 ```python
 @app.route("/")
 def index():
@@ -43,7 +43,7 @@ def index():
         username = None
     return render_template("index.html", username=username)
 ```
-In this block, we define the response for the route `/`, or the index page of the website. Whenever a request for `/` is recieved, the server will run `index()` then respond with the output of `render_template("index.html", username=username)`. So, what does `render_template` do?
+In this block, we define the response for the route `/`, or the index page of the website. Whenever a request for `/` is received, the server will run `index()` then respond with the output of `render_template("index.html", username=username)`. So, what does `render_template` do?
 
 ### Jinja templates
 
@@ -145,17 +145,17 @@ This half of NerdScout defines how the server processes user input, along with i
 - `constants.py`
     - Keeps all of the constants and functions applicable to multiple backend files.
 - `database.py`
-    - Holds all of the database interactions, including sending and retreieving data from the database.
+    - Holds all of the database interactions, including sending and retrieving data from the database.
 - `auth.py`
     - Has functions relating to accounts, including signing in and creating accounts.
 - `games.py`
     - Contains the `Game` superclass and a subclass for each season, which define most (preferably all) season specific backend behavior. More about the `Game` class can be found at [Updating for a New Game](./Updating-for-a-New-Game).
 - The `/cache` directory
-    - Holds text files created by NerdScout containing semi-persistant data, like event alliances and team statistics.
+    - Holds text files created by NerdScout containing semi-persistent data, like event alliances and team statistics.
 - The `/secrets` directory
     - Holds text files with connection information, api keys, and the server's secret key. These aren't tracked by git, so you'll need to create them yourself. See `/secrets/README.md`.
 
-Also on the backend is the MongoDB database server, seperate from NerdScout. NerdScout interacts with MongoDB to store matches, users, and teams, and more information can be found at [Database Structure](./Database-Structure).
+Also on the backend is the MongoDB database server, separate from NerdScout. NerdScout interacts with MongoDB to store matches, users, and teams, and more information can be found at [Database Structure](./Database-Structure).
 
 Certain directories, both in the frontend and the backend, are changed by NerdScout or are instance specific, and contain a README with more information.
 

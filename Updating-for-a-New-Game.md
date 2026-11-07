@@ -33,14 +33,14 @@ There are two other things you'll need to change in app.py for a new season. The
 Answers are saved as `{id: "answer"}` for text questions, and `{id: {value: true/false, ..., "other": "text"}}` for select questions. Since the pit scout page and the CSV export (`/team/csv`) both read `game.pitScout`, changing it is all you need to do for them to update.
 
 ### Required methods
-These are the methods `app.py` calls directly. Look at `Rebuilt` for working examples.
-- `calculateScore`: Totals a robot's score from its scouted values, minus fouls. Change the arguments depending on how scores are calculated in the current game.
+Every method in the `Game` superclass needs a real implementation. `app.py` calls some of them directly, and the rest are used by other `Game` methods. Look at `Rebuilt` for working examples.
+- `calculateScore`: Totals a robot's score from its scouted values, minus fouls. Should be used by other scoring methods in the class. Change the arguments depending on how scores are calculated in the current game.
 - `scoreRobotInMatch`: Takes one robot's scouting submission, scores it, and saves it to the database. `app.py` calls this when a scout submits and when generating test data. Change the arguments depending on how scores are calculated in the current game. The inputs here should match `submit.html`.
 - `calculateScoreFromData`: Scores a robot from the match already saved in the database, optionally for a specific revision.
 - `calculateAverageAllianceScore` and `calculateMinMaxAllianceScore`: Predict the result of an alliance of three teams. These are used by the alliance prediction pages.
 - `getAllStats`: Returns every stat for every scoring category for one team. Used by the team page.
-- `calculateAllianceFromMatches`: Combines three teams' results from specific matches to predict an alliance.
-- `calculateStatMatrix`, `calculateStatMatrices`, and `getMaximumsForStatMatrix`: Build the stat matrix shown on team pages. Each value is scaled from 0 to 1, where 1 is the highest across all teams. `app.py` calls `calculateStatMatrices` to get every team at once, and falls back to `calculateStatMatrix` for a single team.
+- `calculateAllianceFromMatches`: Combines three teams' results from specific matches to predict an alliance. It takes a `jsonSerializable` flag for making the result safe to JSON-encode. `app.py` doesn't currently call it, but it's still part of the `Game` interface.
+- `calculateStatMatrix`, `calculateStatMatrices`, and `getMaximumsForStatMatrix`: Build the stat matrix shown on team pages. Each value is scaled from 0 to 1, where 1 is the highest across all teams. `app.py` calls `calculateStatMatrices` to get every team at once, and falls back to `calculateStatMatrix` for a single team. `calculateStatMatrices` caches its result in `cache/statMatrixCache`, so `scoreRobotInMatch` needs to clear that cache whenever it saves new data.
 
 ## Game specific pages and functions
 The match pages (`templates/match/match.html` and `templates/match/submit.html`) along with `templates/team/pitScout.html` are game specific.
@@ -49,6 +49,6 @@ The match pages (`templates/match/match.html` and `templates/match/submit.html`)
 - `match.html` needs reworking for the new game's data, both from the MongoDB database and from The Blue Alliance.
 - `pitScout.html` mostly reads from `game.pitScout`, though you may need to add javascript for more complex behavior.
 
-You'll likely also want new images for the match display, and a few of the old ones are probably worth deleting. The images used by the match page live in `static/images`, in folders like `rebuiltMatchDisplay`.
+You'll likely also want new images for the match display, and a few of the old ones are probably worth deleting. The images used by the match page live in `static/images`, in folders like `rebuiltMatchDisplay`, which includes a single field image for each alliance color.
 
 The Blue Alliance and Statbotics both return game specific data (`scoreBreakdown` and `predictionData` in the [database](./Database-Structure)). Field names change every year, so anything in `database.py` or `games.py` that reads them will need updating too.
