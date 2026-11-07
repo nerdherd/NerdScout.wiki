@@ -68,7 +68,7 @@ Here are a few examples:
     {# is in the file if foo is true #}
 {% else %}
     <h1>World</h1>
-    {# in in the file if foo is false #}
+    {# is in the file if foo is false #}
 {% endif %}
 ```
 ```jinja
@@ -109,7 +109,7 @@ The original `foo` block in `base.html` is replaced with the new `foo` block. So
 ```
 If we didn't define a `foo` block in `world.html`, the output would be 
 ```html
-<p>Hello World! :)<p>
+<p>Hello World! :)</p>
 ```
 This allows us to reuse certain files and code across pages. Now, let's say we have a single component we want to use in multiple pages. This would be best done with an `include` statement. Many pages in NerdScout have the line
 ```jinja
@@ -149,11 +149,11 @@ This half of NerdScout defines how the server processes user input, along with i
 - `auth.py`
     - Has functions relating to accounts, including signing in and creating accounts.
 - `games.py`
-    - Contains the `Game` class, which defines most (preferrably all) season specific backend behavior. More about the `Game` class can be found at [Updating for a New Game](./Updating-for-a-New-Game).
+    - Contains the `Game` superclass and a subclass for each season, which define most (preferably all) season specific backend behavior. More about the `Game` class can be found at [Updating for a New Game](./Updating-for-a-New-Game).
 - The `/cache` directory
     - Holds text files created by NerdScout containing semi-persistant data, like event alliances and team statistics.
 - The `/secrets` directory
-    - Holds text files with connection information, api keys, and the server's secret key.
+    - Holds text files with connection information, api keys, and the server's secret key. These aren't tracked by git, so you'll need to create them yourself. See `/secrets/README.md`.
 
 Also on the backend is the MongoDB database server, seperate from NerdScout. NerdScout interacts with MongoDB to store matches, users, and teams, and more information can be found at [Database Structure](./Database-Structure).
 
